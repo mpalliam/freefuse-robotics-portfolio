@@ -1,0 +1,73 @@
+{
+  "mode": "synthetic_mock_only",
+  "execution_allowed": false,
+  "frames": 4,
+  "observations": 11,
+  "accepted_preview": {
+    "status": "accepted_for_demo",
+    "execution_allowed": false,
+    "target": {
+      "track_id": "A",
+      "label": "blue block",
+      "confidence": 0.9,
+      "camera_xyz_m": [
+        -0.3,
+        0.045,
+        1.5
+      ],
+      "mock_target_xyz_m": [
+        -0.2,
+        0.045,
+        1.7
+      ],
+      "frame": "synthetic_camera",
+      "target_frame": "illustrative_offset_only",
+      "execution_allowed": false
+    }
+  },
+  "unavailable_preview": {
+    "status": "unavailable",
+    "execution_allowed": false,
+    "reason": "simulated policy unavailable"
+  },
+  "stable_tracks": [
+    {
+      "track_id": "A",
+      "label": "blue block",
+      "xyz_m": [
+        -0.2975,
+        0.046,
+        1.5045
+      ],
+      "hits": 4,
+      "last_frame": 3
+    },
+    {
+      "track_id": "B",
+      "label": "amber cylinder",
+      "xyz_m": [
+        0.6275,
+        0.0259,
+        2.1104
+      ],
+      "hits": 4,
+      "last_frame": 3
+    }
+  ],
+  "rejected": [
+    {
+      "frame_id": 1,
+      "track_id": "D",
+      "reason": "depth outside demo range [0.1, 5.0] m"
+    },
+    {
+      "frame_id": 2,
+      "track_id": "E",
+      "reason": "confidence below demo threshold"
+    }
+  ],
+  "tentative_tracks": [
+    "C"
+  ],
+  "note": "Camera-relative projected points; no calibrated robot transform, live CV, SLAM or grasp execution."
+}

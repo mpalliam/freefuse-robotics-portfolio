@@ -1,0 +1,66 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Synthetic Perception Preview",
+    "version": "1.0.0",
+    "description": "New portfolio-only mock. Not the original sponsor API. No actuator or simulation execution."
+  },
+  "servers": [{"url": "http://127.0.0.1:8765"}],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Check mock availability",
+        "responses": {
+          "200": {"description": "Mock-only service", "content": {"application/json": {"example": {"status": "ok", "mode": "mock_only", "execution_allowed": false}}}}
+        }
+      }
+    },
+    "/preview": {
+      "post": {
+        "summary": "Validate synthetic detection and preview a mock target",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["detection"],
+                "properties": {
+                  "detection": {"$ref": "#/components/schemas/Detection"},
+                  "outcome": {"type": "string", "enum": ["accepted", "unavailable"], "default": "accepted"}
+                }
+              },
+              "example": {
+                "detection": {"track_id": "A", "label": "blue block", "confidence": 0.9, "pixel": [240, 252], "depth_m": 1.5},
+                "outcome": "accepted"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Preview accepted; execution is always disabled"},
+          "422": {"description": "Malformed input or rejected detection"},
+          "503": {"description": "Intentionally simulated unavailable policy"},
+          "413": {"description": "Request body too large"}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Detection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["track_id", "label", "confidence", "pixel", "depth_m"],
+        "properties": {
+          "track_id": {"type": "string", "minLength": 1, "maxLength": 64},
+          "label": {"type": "string", "minLength": 1, "maxLength": 64},
+          "confidence": {"type": "number", "minimum": 0.6, "maximum": 1},
+          "pixel": {"type": "array", "description": "Coordinates within the 640 by 480 synthetic frame", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+          "depth_m": {"type": "number", "minimum": 0.1, "maximum": 5}
+        }
+      }
+    }
+  }
+}
